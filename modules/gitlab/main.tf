@@ -13,15 +13,23 @@ module "default" {
     thumbprint_url = var.oidc_provider.url
   })
 
-  # A concatenation of metadata describing the GitLab CI/CD workflow including the group, project, branch, and tag. The sub field is in the following format:
-  # The sub field is in the following format:
+  iam_roles = local.iam_roles
+}
+
+locals {
+  # The sub claim is a concatenation of `<component>:<value>` pairs, in the order configured on the GitLab project
+  # with `ci_id_token_sub_claim_components`. By default it has the following format:
   # project_path:{group}/{project}:ref_type:{type}:ref:{branch_name}
-  # https://docs.gitlab.com/ee/ci/cloud_services/index.html#configure-a-conditional-role-with-oidc-claims
+  # https://docs.gitlab.com/ci/secrets/id_token_authentication/
+  # https://docs.gitlab.com/api/projects/#update-a-project
+  # Components the filter does not set match any value.
   iam_roles = {
     for role, config in var.iam_roles : role => merge(config, {
       subject_filters = [
-        for filter in config.subject_filters :
-        "project_path:${filter.project_path}:ref_type:${filter.ref_type}:ref:${filter.ref}"
+        for filter in config.subject_filters : join(":", [
+          for component in coalesce(filter.sub_claim_components, var.sub_claim_components) :
+          "${component}:${coalesce(filter[component], "*")}"
+        ])
       ]
     })
   }

@@ -1,21 +1,3 @@
-module "default" {
-  source = "../../"
-
-  create_oidc_provider = var.create_oidc_provider
-  tags                 = var.tags
-
-  # https://docs.gitlab.com/ci/cloud_services/aws/
-  # The GitLab URL is used as the unique identifier (client_id) for the OIDC provider.
-  # This ensures that the IAM role trust relationship in AWS correctly identifies GitLab as the issuer.
-  # We default both client_ids and thumbprint_url to the GitLab URL to ensure a consistent and secure integration.
-  oidc_provider = merge(var.oidc_provider, {
-    client_ids     = [var.oidc_provider.url],
-    thumbprint_url = var.oidc_provider.url
-  })
-
-  iam_roles = local.iam_roles
-}
-
 locals {
   # The sub claim is a concatenation of `<component>:<value>` pairs, in the order configured on the GitLab project
   # with `ci_id_token_sub_claim_components`. By default it has the following format:
@@ -33,4 +15,22 @@ locals {
       ]
     })
   }
+}
+
+module "default" {
+  source = "../../"
+
+  create_oidc_provider = var.create_oidc_provider
+  tags                 = var.tags
+
+  # https://docs.gitlab.com/ci/cloud_services/aws/
+  # The GitLab URL is used as the unique identifier (client_id) for the OIDC provider.
+  # This ensures that the IAM role trust relationship in AWS correctly identifies GitLab as the issuer.
+  # We default both client_ids and thumbprint_url to the GitLab URL to ensure a consistent and secure integration.
+  oidc_provider = merge(var.oidc_provider, {
+    client_ids     = [var.oidc_provider.url],
+    thumbprint_url = var.oidc_provider.url
+  })
+
+  iam_roles = local.iam_roles
 }

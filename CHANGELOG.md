@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.1.0](https://github.com/schubergphilis-ep/terraform-aws-mcaf-oidc/compare/v1.0.0...v1.1.0) (2026-12-07)
+
+
+### 🚀 Features
+
+* support custom GitLab sub claim components ([#6](https://github.com/schubergphilis-ep/terraform-aws-mcaf-oidc/issues/6)) ([b2315b5](https://github.com/schubergphilis-ep/terraform-aws-mcaf-oidc/commit/b2315b585a21dc2707a5e12650888d2d6e5eef59))
+
 ## [1.0.0](https://github.com/schubergphilis-ep/terraform-aws-mcaf-oidc/compare/v0.8.1...v1.0.0) (2026-11-17)
 
 
